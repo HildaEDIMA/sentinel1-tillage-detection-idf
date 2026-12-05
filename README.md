@@ -1,15 +1,23 @@
 # Détection du travail du sol par Sentinel-1 en Île-de-France
 
-> Mini-projet exploratoire : dater et caractériser le travail du sol après la moisson à partir de séries temporelles radar Sentinel-1 (VV/VH), en séparant l'effet de la pluie.
+> Mini-projet exploratoire : dater le travail du sol après la moisson et estimer son intensité à partir de séries temporelles radar Sentinel-1 (VV/VH), en séparant l'effet de la pluie.
 
 **Autrice :** Hildegarde EDIMA BIYENDA, élève ingénieure statisticienne économiste (ENSAE Pierre Ndiaye, Dakar), option data science
+
 **Statut :** en cours (décembre 2026)
 
 ---
 
+## Pourquoi ce projet
+
+En découvrant le projet CARPELLE, consacré à la caractérisation des pratiques agricoles à grande échelle, j'ai voulu comprendre comment un satellite radar pouvait « voir » le travail du sol. J'ai alors suivi la formation *Echoes in Space* (ESA, DLR, Université de Iéna), où j'ai appris que la rétrodiffusion en bande C est très sensible à la rugosité de surface, mais aussi à l'humidité du sol. Cela m'a amenée à lire les travaux de Hassan Bazzi, Nicolas Baghdadi et leurs collègues sur la détection des irrigations par Sentinel-1 [1], où le travail du sol apparaît comme une source de fausses détections, ainsi que sur l'estimation de la rugosité des sols [2]. Ce mini-projet en prend le contre-pied : faire du travail du sol le signal recherché, et de la pluie le facteur de confusion à écarter.
+
 ## 1. Question
 
-Peut-on repérer, parcelle par parcelle, les dates de travail du sol entre la moisson et le semis d'automne à partir de la rétrodiffusion Sentinel-1, en écartant les hausses du signal dues à la pluie, puis regrouper les parcelles en classes d'intensité de travail du sol ?
+À partir des séries temporelles Sentinel-1 (VV et VH) de parcelles de blé en Seine-et-Marne :
+
+1. **peut-on dater le travail du sol entre la moisson et le semis d'automne, en distinguant les hausses de rétrodiffusion dues à la rugosité de celles dues à la pluie ?**
+2. **l'ampleur et la forme de ces hausses permettent-elles de distinguer différents niveaux d'intensité du travail du sol entre les parcelles ?**
 
 ## 2. Zone et période d'étude
 
@@ -28,11 +36,11 @@ Peut-on repérer, parcelle par parcelle, les dates de travail du sol entre la mo
 
 ## 4. Méthode
 
-1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB (Bazzi et al., 2020).
-2. **Sol nu :** sélection des dates où le NDVI est inférieur à 0,3.
-3. **Détection :** saut local de σ⁰ (parcelle) moins saut régional (ensemble des parcelles de sol nu), pour isoler les événements propres à la parcelle (Bazzi et al., 2020).
-4. **Filtre pluie :** exclusion des dates précédées de plus de 1 mm de pluie, l'humidité faisant elle aussi monter le signal.
-5. **Classification exploratoire :** caractéristiques des séries (amplitude du saut, variance, rapport VH/VV, date de rupture), puis k-means en 3 classes, le nombre minimal de classes de rugosité utile selon Baghdadi et al. (2018).
+1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB [1].
+2. **Sol nu :** sélection des dates où le NDVI est inférieur à 0,3 [3].
+3. **Détection :** saut local de σ⁰ (parcelle) moins saut régional (ensemble des parcelles de sol nu), pour isoler les événements propres à la parcelle [1].
+4. **Filtre pluie :** exclusion des dates précédées de plus de 1 mm de pluie, l'humidité faisant elle aussi monter le signal [3].
+5. **Niveaux d'intensité :** caractéristiques des séries (amplitude du saut, variance, rapport VH/VV, date de rupture), puis regroupement non supervisé (k-means). Le nombre de groupes est fixé à 3, le minimum de classes de rugosité utile selon [2], la bande C ne permettant pas une estimation continue fiable.
 
 ## 5. Résultats
 
@@ -41,13 +49,13 @@ Peut-on repérer, parcelle par parcelle, les dates de travail du sol entre la mo
 ## 6. Limites et incertitudes
 
 - Pas de vérité terrain sur les dates de travail du sol : la validation reste indirecte (cohérence avec le NDVI et le calendrier agricole).
-- La bande C sature au-delà d'environ 3 cm de rugosité (Baghdadi et al., 2018).
-- Le labour, le hersage et le roulage ne sont pas distingués.
+- La bande C sature au-delà d'environ 3 cm de rugosité [2].
+- Le labour, le hersage et le roulage ne sont pas distingués [3].
 - La cohérence interférométrique, utile pour détecter le travail du sol, n'est pas disponible dans Google Earth Engine (données SLC).
 
 ## 7. Perspectives
 
-- Avec des données d'enquête (par exemple le réseau SCARABEE), passer à une classification supervisée et évaluable.
+- Avec des données d'enquête sur les pratiques agricoles (par exemple le réseau SCARABEE), passer à une classification supervisée et évaluable.
 - Ajouter la cohérence interférométrique calculée à partir des images SLC.
 - Transférer la méthode à d'autres contextes, par exemple le bassin arachidier au Sénégal.
 
@@ -56,10 +64,13 @@ Peut-on repérer, parcelle par parcelle, les dates de travail du sol entre la mo
 ```bash
 pip install -r requirements.txt
 ```
+
 Puis exécuter les notebooks dans l'ordre : `01_donnees`, `02_detection`, `03_classification`.
 
 ## 9. Références
 
-- Bazzi H., Baghdadi N., Fayad I., Zribi M., Belhouchette H., Demarez V. (2020). Near Real-Time Irrigation Detection at Plot Scale Using Sentinel-1 Data. *Remote Sensing*, 12(9), 1456.
-- Baghdadi N. et al. (2018). Potential of Sentinel-1 Images for Estimating the Soil Roughness over Bare Agricultural Soils. *Water*, 10(2), 131.
-- Baladi (2025). *Soil tillage detection performances using Sentinel time series and Copernicus product in Wallonia*. Mémoire de master, UCLouvain.
+[1] Bazzi H., Baghdadi N., Fayad I., Zribi M., Belhouchette H., Demarez V. (2020). Near Real-Time Irrigation Detection at Plot Scale Using Sentinel-1 Data. *Remote Sensing*, 12(9), 1456.
+
+[2] Baghdadi N., El Hajj M., Choker M., Zribi M., Bazzi H., Vaudour E., Gilliot J.-M., Ebengo D. M. (2018). Potential of Sentinel-1 Images for Estimating the Soil Roughness over Bare Agricultural Soils. *Water*, 10(2), 131.
+
+[3] Baladi (2025). *Soil tillage detection performances using Sentinel time series and Copernicus product in Wallonia*. Mémoire de master, UCLouvain.
