@@ -4,5 +4,4 @@ geopandas
 pandas
 numpy
 matplotlib
-scikit-learn
-ruptures
+requests
