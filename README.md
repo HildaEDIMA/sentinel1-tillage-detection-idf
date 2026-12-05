@@ -4,7 +4,7 @@
 
 **Autrice :** Hildegarde EDIMA BIYENDA, élève ingénieure statisticienne économiste (ENSAE Pierre Ndiaye, Dakar), option data science
 
-**Statut :** en cours (décembre 2026)
+**Statut :** première version terminée (décembre 2026)
 
 ---
 
@@ -38,13 +38,18 @@ Mes cours de statistique exploratoire spatiale, de data science spatiale et de S
 
 1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB [1]. Pour combiner les trois orbites, σ⁰ est ramené à 40° d'incidence par une correction en cos²θ.
 2. **Sol nu :** sélection des dates où le NDVI est inférieur à 0,3 [3].
-3. **Détection :** saut local de σ⁰ (parcelle) moins saut régional (ensemble des parcelles de sol nu), pour isoler les événements propres à la parcelle [1, 3].
-4. **Filtre pluie :** exclusion des dates précédées de plus de 1 mm de pluie, l'humidité faisant elle aussi monter le signal [3, 4].
-5. **Niveaux d'intensité :** caractéristiques des séries (amplitude du saut, variance, rapport VH/VV, date de rupture), puis regroupement non supervisé (k-means). Le nombre de groupes est fixé à 3, le minimum de classes de rugosité utile selon [2], la bande C ne permettant pas une estimation continue fiable.
+3. **Détection :** saut de σ⁰ entre deux acquisitions retenues successives d'une parcelle, moins la médiane des sauts de toutes les parcelles à la même date [1, 3]. Une hausse est retenue quand ce résidu dépasse 2 écarts-types robustes en VV et en VH à la fois.
+4. **Filtre pluie :** exclusion des acquisitions précédées de plus de 1 mm de pluie le jour même ou la veille, l'humidité faisant elle aussi monter le signal [3, 4].
+5. **Niveaux d'intensité :** amplitude du saut en VV et en VH et persistance de la hausse sur 30 jours, puis regroupement non supervisé (k-means) de 2 à 4 groupes, 3 étant le minimum de classes de rugosité utile selon [2].
 
 ## 5. Résultats
 
-*À compléter : figures et tableaux.*
+- **Données :** 36 acquisitions Sentinel-1 (3 orbites) sur 50 parcelles. Après les filtres de sol nu et de pluie, il reste 351 observations sur 49 parcelles : la pluie écarte 22 dates sur 36.
+- **Datation :** 13 hausses propres à une parcelle, sur 12 parcelles, entre début août et fin octobre. Le même critère appliqué aux baisses en trouve 7 : environ la moitié des détections pourraient relever du bruit. La date n'est connue qu'à l'intervalle près entre deux acquisitions retenues, de 3 jours à près de deux mois.
+- **Intensité :** les hausses ne forment pas de groupes nettement séparés (silhouette de 0,26 à 0,35). Avec trois groupes : 7 hausses modérées et durables, 3 plus fortes en VV et durables, 3 plus fortes en VH qui retombent aussitôt, un profil qui peut aussi venir d'un effet d'humidité passager.
+- **En résumé :** Sentinel-1 laisse voir des hausses de rugosité datables à quelques jours près quand les acquisitions sèches se suivent, mais la pluie fréquente limite beaucoup la datation, et la distinction de niveaux d'intensité reste fragile sur un si petit échantillon.
+
+Détails, tableaux et figures dans `notebooks/02_detection.ipynb` et `notebooks/03_classification.ipynb`.
 
 ## 6. Limites et incertitudes
 
