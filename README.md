@@ -35,8 +35,8 @@ Mes cours de statistique exploratoire spatiale, de data science spatiale et de S
 
 1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB [1]. Pour combiner les trois orbites, σ⁰ est ramené à 40° d'incidence par une correction en cos²θ.
 2. **Sol nu :** sélection des dates où le NDVI est inférieur à 0,3 [3].
-3. **Détection :** saut de σ⁰ entre deux acquisitions retenues successives d'une parcelle, moins la médiane des sauts de toutes les parcelles à la même date [1, 3]. Une hausse est retenue quand ce résidu dépasse 2 écarts-types robustes en VV et en VH à la fois.
-4. **Filtre pluie :** exclusion des acquisitions précédées de plus de 1 mm de pluie le jour même ou la veille, l'humidité faisant elle aussi monter le signal [3, 4].
+3. **Filtre pluie :** exclusion des acquisitions précédées de plus de 1 mm de pluie le jour même ou la veille, l'humidité faisant elle aussi monter le signal [3, 4].
+4. **Détection :** saut de σ⁰ entre deux acquisitions retenues successives d'une parcelle, moins la médiane des sauts de toutes les parcelles à la même date [1, 3]. Une hausse est retenue quand ce résidu dépasse 2 écarts-types robustes en VV et en VH à la fois.
 
 ## 5. Résultats
 
@@ -70,7 +70,7 @@ Mes cours de statistique exploratoire spatiale, de data science spatiale et de S
 
 ### Réponse à la question
 
-Oui, en partie. Une fois retirés l'effet de la pluie et ce qui touche toute la zone à la fois, Sentinel-1 fait apparaître des hausses de rétrodiffusion propres à certaines parcelles, simultanées en VV et en VH comme l'attend une hausse de rugosité, et concentrées entre août et octobre, période des déchaumages et de la préparation des semis.
+Oui, en partie. Une fois retirés l'effet de la pluie et ce qui touche toute la zone à la fois, Sentinel-1 fait apparaître des hausses de rétrodiffusion propres à certaines parcelles, simultanées en VV et en VH comme on l'attend d'une hausse de rugosité, et concentrées entre août et octobre, période des déchaumages et de la préparation des semis.
 
 Deux limites pèsent sur ce résultat. Les baisses de même amplitude, que le travail du sol n'explique pas, sont presque deux fois moins nombreuses que les hausses : une part importante des détections peut relever du bruit. Et la pluie fréquente de l'automne écarte la plupart des acquisitions, si bien que la date n'est connue qu'à quelques jours près pour certaines parcelles et à près de deux mois pour d'autres.
 
@@ -78,6 +78,7 @@ Le détail des calculs est dans `notebooks/02_detection.ipynb`.
 
 ## 6. Limites et incertitudes
 
+- Échantillon restreint : sur 50 parcelles, 12 seulement présentent une hausse détectée. C'est trop peu pour distinguer, par une classification, des niveaux d'intensité du travail du sol.
 - Pas de vérité terrain sur les dates de travail du sol : la validation reste indirecte (cohérence avec le NDVI et le calendrier agricole).
 - La bande C sature au-delà d'environ 3 cm de rugosité [2].
 - Le labour, le hersage et le roulage ne sont pas distingués [3].
@@ -96,7 +97,7 @@ Le détail des calculs est dans `notebooks/02_detection.ipynb`.
 pip install -r requirements.txt
 ```
 
-Puis exécuter les notebooks du dossier `notebooks/` dans l'ordre : `01_donnees`, puis `02_detection`.
+Puis exécuter les notebooks du dossier `notebooks/` dans l'ordre : `01_donnees`, qui demande un compte Google Earth Engine, puis `02_detection`, qui lit les données directement dans ce dépôt.
 
 ## 9. Références
 
