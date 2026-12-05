@@ -44,12 +44,46 @@ Mes cours de statistique exploratoire spatiale, de data science spatiale et de S
 
 ## 5. Résultats
 
-- **Données :** 36 acquisitions Sentinel-1 (3 orbites) sur 50 parcelles. Après les filtres de sol nu et de pluie, il reste 351 observations sur 49 parcelles : la pluie écarte 22 dates sur 36.
-- **Datation :** 13 hausses propres à une parcelle, sur 12 parcelles, entre début août et fin octobre. Le même critère appliqué aux baisses en trouve 7 : environ la moitié des détections pourraient relever du bruit. La date n'est connue qu'à l'intervalle près entre deux acquisitions retenues, de 3 jours à près de deux mois.
-- **Intensité :** les hausses ne forment pas de groupes nettement séparés (silhouette de 0,26 à 0,35). Avec trois groupes : 7 hausses modérées et durables, 3 plus fortes en VV et durables, 3 plus fortes en VH qui retombent aussitôt, un profil qui peut aussi venir d'un effet d'humidité passager.
-- **En résumé :** Sentinel-1 laisse voir des hausses de rugosité datables à quelques jours près quand les acquisitions sèches se suivent, mais la pluie fréquente limite beaucoup la datation, et la distinction de niveaux d'intensité reste fragile sur un si petit échantillon.
+### Données retenues
 
-Détails, tableaux et figures dans `notebooks/02_detection.ipynb` et `notebooks/03_classification.ipynb`.
+| | |
+|---|---|
+| Acquisitions Sentinel-1 | 36, sur 3 orbites (59, 110, 161) |
+| Parcelles de blé tendre | 50 |
+| Acquisitions sans pluie (≤ 1 mm le jour même et la veille) | 14 sur 36 |
+| Observations en sol nu et sans pluie | 351, sur 49 parcelles |
+
+### Datation du travail du sol
+
+<p align="center"><img src="figures/residus_vv_vh.png" width="420" alt="Sauts de VV et de VH propres à chaque parcelle"></p>
+
+*Figure 1. Saut de σ⁰ entre deux acquisitions retenues successives, moins le saut médian de toutes les parcelles à la même date, en VV et en VH. Les tirets marquent ±2 écarts-types robustes (2,6 dB en VV, 2,4 dB en VH) ; en orange, les hausses qui dépassent le seuil dans les deux polarisations.*
+
+- **13 hausses** propres à une parcelle, sur **12 parcelles**, entre début août et fin octobre.
+- Le même critère appliqué aux baisses en trouve **7**. Si ces baisses mesurent le bruit, environ la moitié des hausses pourraient aussi en relever.
+- La date n'est connue qu'à l'intervalle près entre deux acquisitions retenues : de **3 jours à près de deux mois** selon la parcelle, la pluie écartant la plupart des dates.
+
+<p align="center"><img src="figures/exemples_detection.png" width="760" alt="Séries de VV pour trois parcelles avec les hausses détectées"></p>
+
+*Figure 2. VV normalisé à 40° pour trois parcelles. En gris, toutes les acquisitions ; en bleu, celles en sol nu et sans pluie ; la bande orange couvre l'intervalle où se situe la hausse détectée.*
+
+### Niveaux d'intensité
+
+<p align="center"><img src="figures/groupes_intensite.png" width="420" alt="Amplitude et persistance des hausses par groupe"></p>
+
+*Figure 3. Amplitude du saut de VV et persistance de la hausse (écart de VV à la médiane régionale sur les 30 jours suivants, moins le même écart sur les 30 jours précédents), par groupe issu du k-means.*
+
+| Groupe | Hausses | Saut VV (dB) | Saut VH (dB) | Persistance VV (dB) | Profil |
+|---|---|---|---|---|---|
+| 2 | 7 | 3,1 | 3,4 | 2,4 | modéré et durable |
+| 0 | 3 | 4,1 | 3,4 | 2,4 | fort en VV et durable |
+| 1 | 3 | 3,1 | 4,6 | 0,0 | fort en VH et passager |
+
+Les groupes sont peu séparés (silhouette de 0,26 à 0,35 pour 2 à 4 groupes). Le profil « passager » peut venir d'un travail du sol léger comme d'un effet d'humidité : avec 13 hausses, ce regroupement reste exploratoire.
+
+### En résumé
+
+Sentinel-1 laisse voir des hausses de rugosité datables à quelques jours près quand des acquisitions sans pluie se suivent. En automne, la pluie fréquente limite beaucoup cette datation, et la distinction de niveaux d'intensité reste fragile sur un échantillon de cette taille. Le détail des calculs est dans `notebooks/02_detection.ipynb` et `notebooks/03_classification.ipynb`.
 
 ## 6. Limites et incertitudes
 
