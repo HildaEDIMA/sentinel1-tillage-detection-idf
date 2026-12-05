@@ -4,8 +4,6 @@
 
 **Autrice :** Hildegarde EDIMA BIYENDA, élève ingénieure statisticienne économiste (ENSAE Pierre Ndiaye, Dakar), option data science
 
-**Statut :** première version terminée (décembre 2026)
-
 ---
 
 ## Pourquoi ce projet
