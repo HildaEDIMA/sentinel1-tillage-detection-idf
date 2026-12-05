@@ -88,7 +88,7 @@ Le détail des calculs est dans `notebooks/02_detection.ipynb`.
 - Valider les dates détectées avec des données d'enquête sur les pratiques agricoles.
 - Caractériser l'intensité du travail du sol (amplitude et persistance des hausses) sur un échantillon plus large.
 - Ajouter la cohérence interférométrique calculée à partir des images SLC.
-- Transférer la méthode à d'autres contextes, par exemple le bassin arachidier au Sénégal.
+- Transférer la méthode à d'autres contextes, par exemple le bassin arachidier au Sénégal, sous réserve de disposer de contours de parcelles comparables au RPG, d'informations sur les cultures et de relevés de terrain pour valider les dates détectées.
 
 ## 8. Reproduire
 
