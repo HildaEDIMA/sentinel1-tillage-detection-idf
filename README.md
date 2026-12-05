@@ -22,21 +22,21 @@ En m'intéressant au suivi des pratiques agricoles par télédétection, j'ai vo
 ## 2. Zone et période d'étude
 
 - **Zone :** Seine-et-Marne (77), Île-de-France, l'une des grandes régions céréalières françaises
-- **Parcelles :** 30 à 50 parcelles de blé tendre d'hiver du Registre parcellaire graphique (RPG)
+- **Parcelles :** 50 parcelles de blé tendre d'hiver d'au moins 5 ha, tirées au hasard dans une fenêtre de 11 × 11 km de la Brie (RPG 2024)
 - **Période :** 1er juillet au 30 novembre (moisson → semis d'automne)
 
 ## 3. Données
 
 | Donnée | Source | Usage |
 |---|---|---|
-| Sentinel-1 GRD, σ⁰ VV et VH | Google Earth Engine (COPERNICUS/S1_GRD) | signal radar, une seule orbite relative |
+| Sentinel-1 GRD, σ⁰ VV et VH | Google Earth Engine (COPERNICUS/S1_GRD) | signal radar ; trois orbites relatives (59, 110, 161), soit une acquisition tous les 4 jours environ |
 | Sentinel-2, NDVI | Google Earth Engine (COPERNICUS/S2_SR_HARMONIZED) | périodes de sol nu (NDVI < 0,3) |
 | ERA5-Land, précipitations journalières | Google Earth Engine (ECMWF/ERA5_LAND/DAILY_AGGR) | filtre pluie |
-| RPG | IGN (data.gouv.fr) | contours et cultures des parcelles |
+| RPG | IGN, Géoplateforme (WFS) | contours et cultures des parcelles |
 
 ## 4. Méthode
 
-1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB [1].
+1. **Extraction par parcelle :** moyenne de σ⁰ en valeurs linéaires sur les pixels de la parcelle (marge intérieure de 10 m), puis conversion en dB [1]. Pour combiner les trois orbites, σ⁰ est ramené à 40° d'incidence par une correction en cos²θ.
 2. **Sol nu :** sélection des dates où le NDVI est inférieur à 0,3 [3].
 3. **Détection :** saut local de σ⁰ (parcelle) moins saut régional (ensemble des parcelles de sol nu), pour isoler les événements propres à la parcelle [1, 3].
 4. **Filtre pluie :** exclusion des dates précédées de plus de 1 mm de pluie, l'humidité faisant elle aussi monter le signal [3, 4].
@@ -65,7 +65,7 @@ En m'intéressant au suivi des pratiques agricoles par télédétection, j'ai vo
 pip install -r requirements.txt
 ```
 
-Puis exécuter les notebooks dans l'ordre : `01_donnees`, `02_detection`, `03_classification`.
+Puis exécuter les notebooks du dossier `notebooks/` dans l'ordre : `01_donnees`, `02_detection`, `03_classification`.
 
 ## 9. Références
 
