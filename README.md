@@ -10,7 +10,7 @@
 
 ## Pourquoi ce projet
 
-En m'intéressant au suivi des pratiques agricoles par télédétection, j'ai voulu comprendre comment un satellite radar pouvait « voir » le travail du sol. J'ai alors suivi la formation *Echoes in Space* (ESA, DLR, Université de Iéna), où j'ai appris que la rétrodiffusion en bande C est très sensible à la rugosité de surface, mais aussi à l'humidité du sol. Cela m'a amenée à lire des travaux sur la sensibilité du signal Sentinel-1 aux caractéristiques des sols agricoles [2, 4], sur la détection des irrigations, où le travail du sol apparaît comme une source de fausses détections [1], et sur la détection du travail du sol en Wallonie [3]. Ce mini-projet en prend le contre-pied : faire du travail du sol le signal recherché, et de la pluie le facteur de confusion à écarter.
+Mes cours de statistique exploratoire spatiale, de data science spatiale et de SIG à l'ENSAE m'ont initiée à l'analyse de données géolocalisées. En m'intéressant ensuite au suivi des pratiques agricoles par télédétection, j'ai voulu comprendre comment un satellite radar pouvait « voir » le travail du sol. J'ai alors suivi la formation *Echoes in Space* (ESA, DLR, Université de Iéna), où j'ai appris que la rétrodiffusion en bande C est très sensible à la rugosité de surface, mais aussi à l'humidité du sol. Cela m'a amenée à lire des travaux sur la sensibilité du signal Sentinel-1 aux caractéristiques des sols agricoles [2, 4], sur la détection des irrigations, où le travail du sol apparaît comme une source de fausses détections [1], et sur la détection du travail du sol en Wallonie [3]. Ce mini-projet en prend le contre-pied : faire du travail du sol le signal recherché, et de la pluie le facteur de confusion à écarter.
 
 ## 1. Question
 
