@@ -1,3 +1,5 @@
+<p align="center"><img src="figures/logo.svg" width="110" alt=""></p>
+
 # Détection du travail du sol par Sentinel-1 en Île-de-France
 
 > Mini-projet exploratoire : dater le travail du sol après la moisson à partir de séries temporelles radar Sentinel-1 (VV/VH), en séparant l'effet de la pluie.
