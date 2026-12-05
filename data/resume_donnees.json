@@ -1,0 +1,25 @@
+{
+  "annee": 2024,
+  "periode": [
+    "2024-07-01",
+    "2024-12-01"
+  ],
+  "zone_wgs84": [
+    2.9,
+    48.62,
+    3.05,
+    48.72
+  ],
+  "couche_rpg": "RPG.2024:parcelles_graphiques",
+  "n_parcelles": 50,
+  "orbites": [
+    59,
+    110,
+    161
+  ],
+  "angle_ref_deg": 40,
+  "n_dates_s1": 36,
+  "n_obs_s1": 1800,
+  "n_obs_ndvi": 461,
+  "pluie_cumul_mm": 436.9
+}
