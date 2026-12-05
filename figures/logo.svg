@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Satellite radar au-dessus d'une parcelle labourée">
+  <circle cx="60" cy="60" r="58" fill="#eef2ff"/>
+  <g transform="rotate(-20 40 34)">
+    <rect x="12" y="29" width="18" height="10" rx="1.5" fill="#1d4ed8"/>
+    <rect x="50" y="29" width="18" height="10" rx="1.5" fill="#1d4ed8"/>
+    <line x1="21" y1="29" x2="21" y2="39" stroke="#eef2ff" stroke-width="1"/>
+    <line x1="59" y1="29" x2="59" y2="39" stroke="#eef2ff" stroke-width="1"/>
+    <rect x="30" y="33" width="20" height="2" fill="#475569"/>
+    <rect x="33" y="27" width="14" height="14" rx="2.5" fill="#334155"/>
+    <circle cx="40" cy="34" r="3" fill="#f8fafc"/>
+  </g>
+  <g fill="none" stroke="#c2410c" stroke-linecap="round">
+    <path d="M57.1 49.2 A16 16 0 0 1 42.6 55.9" stroke-width="2.5" opacity="1"/>
+    <path d="M63.7 53.8 A24 24 0 0 1 41.9 63.9" stroke-width="2.5" opacity="0.75"/>
+    <path d="M70.2 58.4 A32 32 0 0 1 41.2 71.9" stroke-width="2.5" opacity="0.5"/>
+  </g>
+  <path d="M18 98 Q60 74 102 98 L102 102 Q60 116 18 102 Z" fill="#a16207"/>
+  <g stroke="#713f12" stroke-width="1.6" stroke-linecap="round">
+    <path d="M30 96 L36 107"/>
+    <path d="M42 91 L47 109"/>
+    <path d="M54 88 L57 110"/>
+    <path d="M66 88 L65 110"/>
+    <path d="M78 91 L74 109"/>
+    <path d="M90 96 L85 107"/>
+  </g>
+</svg>
